@@ -1,4 +1,6 @@
 using System;
+using System.Data.Common;
+using System.Data.Entity.Core;
 using System.Linq;
 using System.Net;
 using System.Web;
@@ -32,7 +34,15 @@ namespace HR.Web.Helpers
                         return matchingCompany != null;
                     }
                 }
-                catch (Exception)
+                catch (EntityException)
+                {
+                    return false;
+                }
+                catch (DbException)
+                {
+                    return false;
+                }
+                catch (InvalidOperationException)
                 {
                     return false;
                 }
