@@ -49,3 +49,21 @@ HR.Web/mfa_codes.txt
 HR.Web/verification_codes.txt
 HR.Web/email_errors.txt
 HR.Web/disk_files_utf8.txt
+
+# Session / QA dumps (may contain cookies and antiforgery tokens)
+HR.Web/captcha-*.png
+HR.Web/captcha-state.json
+HR.Web/login-state.json
+HR.Web/captcha-session.xml
+audit_log_dump.txt
+
+# Committed binaries / publish artifacts (use NuGet CLI or Sync-Publish instead)
+nuget.exe
+tools/nuget.exe
+Publish-*.zip
+Infrastructure/Setup/TestPassword.exe
+
+# QA scratch / sync list outputs
+_qa-screenshots/
+missing_in_recruitment.txt
+updated_missing_files.txt
