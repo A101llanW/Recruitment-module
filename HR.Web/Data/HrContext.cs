@@ -8,7 +8,6 @@ using HR.Web.Models;
 
 namespace HR.Web.Data
 {
-    //[DbConfigurationType(typeof(OracleEFConfiguration))] // Commented for local SQL testing; re-enable for Oracle
     public class HrContext : DbContext
     {
         public HrContext() : base(ResolveConnectionString())

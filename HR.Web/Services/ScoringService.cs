@@ -485,8 +485,6 @@ namespace HR.Web.Services
             score = ApplyQualityAdjustments(score, text, lowerText, jobContext);
 
             var finalScore = Math.Max(0, score); // Removed cap - unlimited points per question
-            System.Diagnostics.Debug.WriteLine(string.Format("Final enhanced score: {0}", finalScore));
-            System.Diagnostics.Debug.WriteLine("=== END ENHANCED TEXT SCORING DEBUG ===");
 
             return finalScore;
         }
@@ -542,7 +540,6 @@ namespace HR.Web.Services
                 score += 9m; // Diminishing returns for very long answers
             }
 
-            System.Diagnostics.Debug.WriteLine(string.Format("Enhanced length score: {0}", score));
             return score;
         }
 
@@ -583,7 +580,6 @@ namespace HR.Web.Services
             // Reward specificity for skills tied to the question context
             score += CalculateSpecificityBonus(question, words, jobContext);
 
-            System.Diagnostics.Debug.WriteLine(string.Format("Keyword extraction score: {0} (Industry: {1}, Actions: {2}, Tech/Skill: {3})", score, industryMatches, actionMatches, techMatches));
             return score;
         }
 
@@ -685,7 +681,6 @@ namespace HR.Web.Services
                 System.Text.RegularExpressions.Regex.IsMatch(lowerText, pattern, System.Text.RegularExpressions.RegexOptions.IgnoreCase));
             score += Math.Min(1.5m, leadershipCount * 0.4m);
 
-            System.Diagnostics.Debug.WriteLine(string.Format("Professional communication score: {0} (Professional: {1}, Leadership: {2})", score, professionalCount, leadershipCount));
             return score;
         }
 
@@ -711,7 +706,6 @@ namespace HR.Web.Services
             // Question type specific relevance
             score += CalculateQuestionTypeRelevance(question, answerText, lowerText);
 
-            System.Diagnostics.Debug.WriteLine(string.Format("Contextual relevance score: {0} (Direct: {1}, Semantic: {2})", score, directMatches, semanticMatches));
             return score;
         }
 
@@ -756,7 +750,6 @@ namespace HR.Web.Services
                 score += Math.Min(2m, contextMatches * 0.2m);
             }
 
-            System.Diagnostics.Debug.WriteLine(string.Format("Semantic intensity score: {0} (Phrases: {1}, Actions: {2})", score, matchedPhrases.Count, actionMatches));
             return score;
         }
 
@@ -787,7 +780,6 @@ namespace HR.Web.Services
             var programmingMatches = programmingTerms.Count(term => lowerText.Contains(term));
             score += Math.Min(1.5m, programmingMatches * 0.2m);
 
-            System.Diagnostics.Debug.WriteLine(string.Format("Technical indicators score: {0} (Technical: {1}, Programming: {2})", score, technicalMatches, programmingMatches));
             return score;
         }
 
@@ -818,7 +810,6 @@ namespace HR.Web.Services
             var transitionCount = transitionWords.Count(word => lowerText.Contains(word));
             score += Math.Min(0.5m, transitionCount * 0.1m);
 
-            System.Diagnostics.Debug.WriteLine(string.Format("Structure coherence score: {0} (Avg words/sentence: {1:F1}, Paragraphs: {2})", score, avgWordsPerSentence, paragraphs.Length));
             return score;
         }
 
@@ -845,7 +836,6 @@ namespace HR.Web.Services
                 if (repetitionMatches >= 2)
                 {
                     score -= (repetitionMatches * 1.5m); // Heavy penalty for copy-pasting
-                    System.Diagnostics.Debug.WriteLine(string.Format("Repetition Penalty Applied: {0} matches", repetitionMatches));
                 }
             }
 
