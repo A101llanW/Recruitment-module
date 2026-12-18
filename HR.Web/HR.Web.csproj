@@ -225,7 +225,6 @@
     <Compile Include="Models\QuestionnaireTemplateQuestion.cs" />
     <Compile Include="Models\ApplicationAnswer.cs" />
     <Compile Include="Models\ApplicationReviewViewModel.cs" />
-    <Compile Include="Models\PositionQuestionOptionVM.cs" />
     <Compile Include="ViewModels\CandidateRankingsViewModel.cs" />
     <Compile Include="ViewModels\GenerateQuestionsViewModel.cs" />
     <Compile Include="ViewModels\ApplicantProfileViewModel.cs" />
@@ -381,7 +380,6 @@
     </Content>
     <Content Include="Views\Shared\_Layout.cshtml" />
     <Content Include="Views\Shared\_NavMenu.cshtml" />
-    <Content Include="Views\Shared\_ViewStart.cshtml" />
     <Content Include="Views\Shared\_ValidationScriptsPartial.cshtml" />
     <Content Include="Views\Dashboard\Index.cshtml" />
     <Content Include="Views\Positions\Index.cshtml" />
@@ -415,7 +413,6 @@
     <Content Include="Views\Account\ResetPassword.cshtml" />
     <Content Include="Views\Account\SetupMFA.cshtml" />
     <Content Include="Views\Account\VerifyMFA.cshtml" />
-    <Content Include="Views\Home\Index.cshtml" Condition="'$(Configuration)' == 'Debug'" />
     <Content Include="Views\Home\Privacy.cshtml" />
     <Content Include="Views\Home\Terms.cshtml" />
     <Content Include="Views\Error\Index.cshtml" />
@@ -426,7 +423,6 @@
     <Content Include="Views\Companies\EditCompany.cshtml" />
     <Content Include="Views\Companies\CompanyDetails.cshtml" />
     <Content Include="Views\Licenses\Index.cshtml" />
-    <Content Include="Views\Positions\CompanyList.cshtml" />
     <Content Include="Views\Applicants\Delete.cshtml" />
     <Content Include="Views\Applications\Delete.cshtml" />
     <Content Include="Views\Departments\Delete.cshtml" />
@@ -444,8 +440,6 @@
     <Content Include="Views\Reports\Create.cshtml" />
     <Content Include="Views\Shared\FreshPortalRestriction.cshtml" />
     <Content Include="Views\Shared\GuestAccess.cshtml" />
-    <Content Include="Views\Shared\SuccessPage.cshtml" />
-    <Content Include="Views\Shared\_StatusPage.cshtml" />
     <Content Include="Views\Shared\_CaptchaPartial.cshtml" />
   </ItemGroup>
   <ItemGroup>
@@ -453,7 +447,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
-    <Content Include="Views\Admin\Questions.cshtml" />
     <Content Include="Views\Admin\QuestionsWithMCP.cshtml" />
     <Content Include="Views\Admin\GenerateQuestions.cshtml" />
     <Content Include="Views\Admin\SecurityLogs.cshtml" />
@@ -476,7 +469,6 @@
     <Content Include="Views\Admin\CompanySmtpSettings.cshtml" />
     <Content Include="Views\Admin\ApplicationNotifyRecipients.cshtml" />
     <Content Include="Views\Applications\NotificationSummary.cshtml" />
-    <Content Include="Views\Admin\AddPanelist.cshtml" />
     <Content Include="Views\Applications\CoverLetter.cshtml" />
     <Content Include="Views\Applications\ProfileDetails.cshtml" />
     <Content Include="Views\Shared\_CandidateEmailCcFields.cshtml" />
@@ -510,16 +502,12 @@
   <ItemGroup>
     <Content Include="Content\css\bootstrap.min.css" />
     <Content Include="Content\css\recruitment-theme.css" />
-    <Content Include="Content\css\font-awesome.css" />
     <Content Include="Content\css\font-awesome.min.css" />
     <Content Include="Content\images\company-logo.png" />
     <Content Include="Content\company-logos\company-3008-5d164a47691748fdabd774175d6de9d1.png" />
     <Content Include="Content\company-logos\company-3012-c473384cf7f6422dabd9bdcb37dbef2b.png" />
     <Content Include="Content\company-logos\company-6-aeea577ba5934a3889564d6c92c6db1f.png" />
-    <Content Include="sw.js" />
-    <Content Include="offline.html" />
     <Content Include="Scripts\jquery-3.6.0.min.js" />
-    <Content Include="Scripts\jquery.min.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\jquery.validate.min.js" />
     <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
@@ -527,7 +515,6 @@
     <Content Include="Scripts\questionnaire-assignment.js" />
     <Content Include="Scripts\email-workflow-modals.js" />
     <Content Include="Scripts\tinymce-loader.js" />
-    <Content Include="Scripts\bootstrap@5.1.3.min.css" />
     <Content Include="Content\webfonts\fa-solid-900.woff2" />
     <Content Include="Content\webfonts\fa-solid-900.woff" />
     <Content Include="Content\webfonts\fa-regular-400.woff2" />

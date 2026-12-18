@@ -194,7 +194,7 @@ Invoke-RoboMirror -RelativePath "Content"
 Invoke-RoboMirror -RelativePath "Views"
 Invoke-RoboMirror -RelativePath "Scripts" -ExtraExcludeFiles @("*.ps1", "*.sql", "*.txt")
 
-$rootFiles = @("Global.asax", "Web.config", "sw.js", "offline.html")
+$rootFiles = @("Global.asax", "Web.config")
 foreach ($file in $rootFiles) {
     $srcFile = Join-Path $source $file
     if (Test-Path $srcFile) {
