@@ -39,7 +39,7 @@ namespace HR.Web.Helpers
                 {
                     using (var uow = new UnitOfWork())
                     {
-                        // Use direct context query to avoid loading all users into memory (Repository.cs:28)
+                        // Use direct context query to avoid loading all users into memory
                         string lowerUsername = username.ToLower();
                         int? companyId = null;
                         

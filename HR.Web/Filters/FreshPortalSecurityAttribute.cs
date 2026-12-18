@@ -52,21 +52,23 @@ namespace HR.Web.Filters
                     {
                         // Check if this is a SuperAdmin who somehow got authenticated in fresh session
                         var username = filterContext.HttpContext.User.Identity.Name;
-                        var uow = new Data.UnitOfWork();
                         var lowerUsername = username.ToLower();
-                        var user = uow.Users.GetAll().FirstOrDefault(u => u.UserName.ToLower() == lowerUsername);
-                        
-                        if (user != null && !user.CompanyId.HasValue && user.Role == "Admin")
+                        using (var uow = new Data.UnitOfWork())
                         {
-                            // SuperAdmin in fresh session - log them out immediately
-                            FormsAuthentication.SignOut();
-                            filterContext.HttpContext.Session.Abandon();
-                            
-                            filterContext.Result = new ViewResult
+                            var user = uow.Users.GetAll().FirstOrDefault(u => u.UserName.ToLower() == lowerUsername);
+
+                            if (user != null && !user.CompanyId.HasValue && user.Role == "Admin")
                             {
-                                ViewName = "~/Views/Shared/FreshPortalRestriction.cshtml"
-                            };
-                            return;
+                                // SuperAdmin in fresh session - log them out immediately
+                                FormsAuthentication.SignOut();
+                                filterContext.HttpContext.Session.Abandon();
+
+                                filterContext.Result = new ViewResult
+                                {
+                                    ViewName = "~/Views/Shared/FreshPortalRestriction.cshtml"
+                                };
+                                return;
+                            }
                         }
                     }
                 }

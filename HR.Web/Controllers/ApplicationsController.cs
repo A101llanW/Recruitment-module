@@ -20,7 +20,6 @@ namespace HR.Web.Controllers
     private readonly UnitOfWork _uow = new UnitOfWork();
     private readonly IEmailService _email = new EmailService();
     private readonly IEmailTemplateService _emailTemplateService = new EmailTemplateService();
-    private readonly ICandidateEvaluationService _evaluationService = new CandidateEvaluationService();
     private readonly ScoringService _scoringService = new ScoringService();
     private readonly TenantService _tenantService = new TenantService();
 

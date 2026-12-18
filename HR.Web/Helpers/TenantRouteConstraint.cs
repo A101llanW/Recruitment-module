@@ -19,13 +19,8 @@ namespace HR.Web.Helpers
                 var token = values[parameterName] as string;
                 if (string.IsNullOrWhiteSpace(token)) 
                 {
-                    // Debug: Log empty token
-                    System.Diagnostics.Debug.WriteLine(string.Format("TenantRouteConstraint: Empty token for parameter {0}", parameterName));
                     return false;
                 }
-
-                // Debug: Log the token being checked
-                System.Diagnostics.Debug.WriteLine(string.Format("TenantRouteConstraint: Checking token '{0}'", token));
 
                 try
                 {
@@ -37,16 +32,12 @@ namespace HR.Web.Helpers
                         return matchingCompany != null;
                     }
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
-                    // Debug: Log any database errors
-                    System.Diagnostics.Debug.WriteLine(string.Format("TenantRouteConstraint: Database error - {0}", ex.Message));
                     return false;
                 }
             }
-            
-            // Debug: Log missing parameter
-            System.Diagnostics.Debug.WriteLine(string.Format("TenantRouteConstraint: Parameter '{0}' not found in route values", parameterName));
+
             return false;
         }
     }
