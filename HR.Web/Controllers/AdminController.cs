@@ -128,7 +128,7 @@ namespace HR.Web.Controllers
                 Rank = applications.OrderByDescending(a => a.Score).ToList().IndexOf(application) + 1
             };
 
-            return View(viewModel);
+            return View("ApplicationScoreDetails", viewModel);
         }
 
         /// <summary>
