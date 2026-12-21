@@ -114,7 +114,7 @@ function Set-ProductionWebConfig {
         }
     }
     $null = $systemWeb.ReplaceChild($customErrors, $systemWeb.customErrors)
-    $systemWeb.compilation.SetAttribute("debug", "true")
+    $systemWeb.compilation.SetAttribute("debug", $(if ($DetailedErrors) { "true" } else { "false" }))
 
     $httpErrors = $doc.CreateElement("httpErrors")
     $httpErrors.SetAttribute("existingResponse", "PassThrough")

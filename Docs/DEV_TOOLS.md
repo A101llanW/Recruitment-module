@@ -64,7 +64,7 @@ Smoke-test the Company Details EF queries:
 
 ## Email / SMTP
 
-Use `Infrastructure/Test-SMTP.ps1` or `TestEmailConfig.ps1` at the repository root (read credentials from `secrets.config` only — never commit secrets).
+Use `Infrastructure/Test-SMTP.ps1` (read credentials from `secrets.config` only — never commit secrets).
 
 ## Removed from `HR.Web` for production
 
