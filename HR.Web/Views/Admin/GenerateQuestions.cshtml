@@ -200,13 +200,11 @@
                     <!-- Add to Sample Questions -->
                     <div class="mb-2" id="addToSampleSection">
                         <button type="button" class="btn btn-primary" onclick="addGeneratedQuestionsToSample()"
-                            data-bs-toggle="tooltip" data-bs-placement="top" 
+                            data-toggle="tooltip" data-placement="top" 
                             title="Add these questions to the sample questions collection">
                             <i class="fas fa-bookmark"></i> Add to Sample Questions
                         </button>
                     </div>
-                    
-                    <!-- Add to Question Bank button removed for AI-generated flow -->
                 </div>
                 
                 <!-- Create Position Section (Independent of question selection) -->
@@ -302,38 +300,6 @@ function autofillNewPositionFields() {
 }
 
 // Define functions globally so they can be accessed by onclick handlers
-function addGeneratedQuestionsToBank() {
-    var selectedQuestions = getSelectedQuestions();
-    
-    if (!selectedQuestions.length) {
-        alert('No questions selected. Please select at least one question to add.');
-        return;
-    }
-    
-    $.ajax({
-        url: '@Url.Action("AddGeneratedQuestionsToBank", "Admin")',
-        type: 'POST',
-        data: withAntiForgeryToken({
-            questionsJson: JSON.stringify(selectedQuestions)
-        }),
-        success: function(response) {
-            if (response.success) {
-                alert(response.message);
-                // Clear the generated questions
-                generatedQuestions = [];
-                $('#batchGenerationResults').hide();
-                $('#generatedQuestionsActions').hide();
-                $('#batchQuestionsList').empty();
-            } else {
-                alert('Error: ' + response.message);
-            }
-        },
-        error: function() {
-            alert('Error adding questions to bank');
-        }
-    });
-}
-
 function addGeneratedQuestionsToSample() {
     var selectedQuestions = getSelectedQuestions();
     
@@ -633,11 +599,7 @@ $(document).ready(function() {
     // Pre-load departments for new position dropdown
     loadDepartments();
 
-    // Initialize Bootstrap tooltips
-    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-    var tooltipList = tooltipTriggerList.map(function(tooltipTriggerEl) {
-        return new bootstrap.Tooltip(tooltipTriggerEl);
-    });
+    $('[data-toggle="tooltip"]').tooltip();
 
     // Toggle new position fields
     $('#createNewPosition').change(function() {
