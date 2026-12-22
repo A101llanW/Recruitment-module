@@ -350,8 +350,7 @@ namespace HR.Web.Controllers
             var allQuestions = questionsQuery.ToList();
 
             var allOptions = _uow.Context.Set<QuestionOption>().AsQueryable();
-            // Since QuestionOption is an ITenantEntity (presumably, or we filter via Question)
-            // Let's filter options based on the filtered questions to be safe
+            // Filter options based on the tenant-scoped questions to be safe
             var allowedQuestionIds = allQuestions.Select(q => q.Id).ToList();
             var filteredOptions = allOptions.Where(o => allowedQuestionIds.Contains(o.QuestionId)).ToList();
             

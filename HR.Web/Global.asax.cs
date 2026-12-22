@@ -236,9 +236,8 @@ namespace HR.Web
                         string.Equals(user.AccessToken, accessToken, StringComparison.Ordinal);
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                System.Diagnostics.Debug.WriteLine("[ValidateSessionAccessToken] " + ex.Message);
                 return false;
             }
         }
