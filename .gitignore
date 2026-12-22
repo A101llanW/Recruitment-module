@@ -63,6 +63,9 @@ tools/nuget.exe
 Publish-*.zip
 Infrastructure/Setup/TestPassword.exe
 
+# Machine-local deploy run logs (tools/dev scripts)
+tools/dev/*-last-run.txt
+
 # QA scratch / sync list outputs
 _qa-screenshots/
 missing_in_recruitment.txt

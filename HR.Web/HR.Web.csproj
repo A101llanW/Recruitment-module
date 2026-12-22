@@ -201,7 +201,6 @@
     <None Include="Migrations\202609220000018_AddPositionViews.sql" />
     <None Include="Migrations\202609220000016_AddCustomReportDefinitions.cs" />
     <None Include="Migrations\202609220000016_AddCustomReportDefinitions.sql" />
-    <None Include="Migrations\AddPasswordResetTable.cs" />
     <None Include="Migrations\Configuration.cs" />
     <Compile Include="Models\Application.cs" />
     <Compile Include="Models\Interview.cs" />
@@ -483,12 +482,10 @@
     <None Include="Scripts\Audit-ApplicantProfiles.sql" />
     <None Include="Scripts\Clear-LoginLockout-ForUser.sql" />
     <None Include="Scripts\VerifyDatabaseSchema.sql" />
-    <None Include="Migrations\Apply-SqlMigrations.ps1" />
     <None Include="Scripts\Apply-DatabaseUpdates.ps1" />
     <None Include="Scripts\Apply-MigrationsSql.ps1" />
     <None Include="Scripts\ENTITY_FRAMEWORK_MIGRATIONS.txt" />
     <None Include="Scripts\Run-ApplicantProfileAudit.ps1" />
-    <None Include="Scripts\Run-EfMigrate.ps1" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\css\bootstrap.min.css" />

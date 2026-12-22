@@ -379,20 +379,6 @@ function createPositionAndAddQuestions() {
         return;
     }
     
-    // Debug: Log what we're sending
-    console.log('=== Creating Position with Questions Debug ===');
-    console.log('Selected questions count:', selectedQuestions.length);
-    selectedQuestions.forEach(function(q, i) {
-        console.log(`Question ${i + 1}:`, {
-            id: q.id,
-            text: q.text,
-            type: q.type,
-            optionsCount: q.suggestedOptions ? q.suggestedOptions.length : 0,
-            options: q.suggestedOptions
-        });
-    });
-    console.log('Questions JSON:', JSON.stringify(selectedQuestions, null, 2));
-    
     // Call backend to create position with questions
     $.ajax({
         url: '@Url.Action("CreatePositionWithQuestions", "Admin")',

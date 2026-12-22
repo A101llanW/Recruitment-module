@@ -71,4 +71,4 @@ Use `Infrastructure/Test-SMTP.ps1` (read credentials from `secrets.config` only 
 - `Scripts/Test-SuperAdminLogin.ps1` (moved here; no default password)
 - `Utilities/SmtpTest.cs` (contained hardcoded SMTP credentials)
 - Runtime logs: `mfa_codes.txt`, `verification_codes.txt`, `email_errors.txt`
-- Debug views: `Views/Home/Debug.cshtml`, `Views/Home/Index.cshtml` (Debug builds only)
+- Debug view: `Views/Home/Debug.cshtml` (Debug builds only)
