@@ -822,14 +822,5 @@ namespace HR.Web.Services
             return "badge-warning";
         }
 
-        public List<Report> GetActiveReports()
-        {
-            return _uow.Reports.GetAll().Where(r => r.IsActive).ToList();
-        }
-
-        public Report GetReport(int id)
-        {
-            return _uow.Reports.Get(id);
-        }
     }
 }

@@ -241,7 +241,6 @@
     <Compile Include="ViewModels\CustomReportPageViewModel.cs" />
     <Compile Include="ViewModels\CustomReportBuilderViewModel.cs" />
     <Compile Include="ViewModels\ApplicationNotifyRecipientsPageViewModel.cs" />
-    <Compile Include="Data\DbSetExtensions.cs" />
     <Compile Include="Data\HrContext.cs" />
     <Compile Include="Data\Repository.cs" />
     <Compile Include="Data\UnitOfWork.cs" />
