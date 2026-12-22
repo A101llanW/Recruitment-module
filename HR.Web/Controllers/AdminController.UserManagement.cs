@@ -1,12 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Security.Cryptography;
 using System.Security.Principal;
-using System.Text;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Security;
+using HR.Web.Helpers;
 using HR.Web.Models;
 using HR.Web.ViewModels;
 
@@ -452,7 +451,7 @@ namespace HR.Web.Controllers
             }
 
             var effectiveRole = ResolveAuthTicketRole(user);
-            var uaHash = ComputeUserAgentFingerprint(Request != null ? Request.UserAgent : null);
+            var uaHash = UserAgentFingerprint.Compute(Request != null ? Request.UserAgent : null);
             var userData = string.Format("{0}|{1}|{2}|{3}", effectiveRole, user.CompanyId, user.AccessToken, uaHash);
 
             var ticket = new FormsAuthenticationTicket(
@@ -524,19 +523,6 @@ namespace HR.Web.Controllers
                     string.Equals(user.Role, "SuperAdmin", StringComparison.OrdinalIgnoreCase));
         }
 
-        private static string ComputeUserAgentFingerprint(string userAgent)
-        {
-            if (string.IsNullOrEmpty(userAgent))
-            {
-                return "unknown";
-            }
-
-            using (var sha = SHA256.Create())
-            {
-                var hash = sha.ComputeHash(Encoding.UTF8.GetBytes(userAgent));
-                return Convert.ToBase64String(hash).Substring(0, 16);
-            }
-        }
 
         private class UserRoleSnapshot
         {

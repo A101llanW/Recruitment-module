@@ -238,7 +238,7 @@ namespace HR.Web
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine("[ValidateSessionAccessToken] " + ex.Message);
+                DevDiagnostics.Log("[ValidateSessionAccessToken] " + ex.Message);
                 return false;
             }
         }

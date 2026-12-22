@@ -9,6 +9,17 @@ namespace HR.Web.Helpers
     /// </summary>
     public static class DevDiagnostics
     {
+        public static void Log(string message)
+        {
+            if (!IsEnabled() || string.IsNullOrEmpty(message))
+            {
+                return;
+            }
+
+            Debug.WriteLine(message);
+            Trace.WriteLine(message);
+        }
+
         public static void LogOneTimeCode(string category, string email, string code)
         {
             if (!IsEnabled())
