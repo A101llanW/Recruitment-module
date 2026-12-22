@@ -12,14 +12,8 @@
             <p class="text-muted">Position: <strong>@Model.Position.Title</strong></p>
         </div>
         <div>
-            <a href="@Url.Action("Test", "Questionnaire", new { positionId = Model.Position.Id })" class="btn btn-primary">
-                🧪 Test Questionnaire
-            </a>
-            <a href="@Url.Action("Builder", "Questionnaire", new { positionId = Model.Position.Id })" class="btn btn-outline-secondary ml-2">
+            <a href="@Url.Action("PositionQuestions", "Admin", new { positionId = Model.Position.Id })" class="btn btn-outline-secondary">
                 🔧 Edit Questionnaire
-            </a>
-            <a href="@Url.Action("PositionQuestions", "Admin", new { positionId = Model.Position.Id })" class="btn btn-outline-info ml-2">
-                ⚙️ Manage Questions
             </a>
         </div>
     </div>
@@ -126,7 +120,7 @@
                         <div class="text-center text-muted py-5">
                             <h4>No questions assigned</h4>
                             <p>This position doesn't have any questions in its questionnaire yet.</p>
-                            <a href="@Url.Action("Builder", "Questionnaire", new { positionId = Model.Position.Id })" 
+                            <a href="@Url.Action("PositionQuestions", "Admin", new { positionId = Model.Position.Id })" 
                                class="btn btn-primary">
                                 Build Questionnaire
                             </a>
@@ -195,11 +189,7 @@
                 </div>
                 <div class="card-body">
                     <div class="d-grid gap-2">
-                        <a href="@Url.Action("Test", "Questionnaire", new { positionId = Model.Position.Id })" 
-                           class="btn btn-outline-primary btn-sm">
-                            🧪 Take Test
-                        </a>
-                        <a href="@Url.Action("Builder", "Questionnaire", new { positionId = Model.Position.Id })" 
+                        <a href="@Url.Action("PositionQuestions", "Admin", new { positionId = Model.Position.Id })" 
                            class="btn btn-outline-secondary btn-sm">
                             🔧 Edit Questions
                         </a>

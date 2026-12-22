@@ -379,20 +379,6 @@ function createPositionAndAddQuestions() {
         return;
     }
     
-    // Debug: Log what we're sending
-    console.log('=== Creating Position with Questions Debug ===');
-    console.log('Selected questions count:', selectedQuestions.length);
-    selectedQuestions.forEach(function(q, i) {
-        console.log(`Question ${i + 1}:`, {
-            id: q.id,
-            text: q.text,
-            type: q.type,
-            optionsCount: q.suggestedOptions ? q.suggestedOptions.length : 0,
-            options: q.suggestedOptions
-        });
-    });
-    console.log('Questions JSON:', JSON.stringify(selectedQuestions, null, 2));
-    
     // Call backend to create position with questions
     $.ajax({
         url: '@Url.Action("CreatePositionWithQuestions", "Admin")',
@@ -685,16 +671,6 @@ $(document).ready(function() {
             }
         }
 
-        console.log('Sending parameters:', {
-            jobTitle: jobTitle,
-            jobDescription: jobDescription,
-            keyResponsibilities: keyResponsibilities,
-            requiredQualifications: requiredQualifications,
-            experience: 'mid',
-            questionTypes: questionTypes,
-            count: count
-        });
-
         $.ajax({
             url: '@Url.Action("GenerateQuestions", "Admin")',
             type: 'POST',
@@ -709,11 +685,6 @@ $(document).ready(function() {
                 count: count
             }),
             success: function(response) {
-                console.log('Received response:', response);
-                console.log('Response success:', response.success);
-                console.log('Response message:', response.message);
-                console.log('Full response object:', JSON.stringify(response, null, 2));
-                
                 if (response.success) {
                     if (response.loading) {
                         // Show loading state
@@ -788,7 +759,6 @@ $(document).ready(function() {
                         $('#generatedQuestionsActions').hide();
                     }
                 } else {
-                    console.log('Error response received:', response);
                     var errorMsg = response.message || 'Unknown error occurred';
                     var fullResponse = JSON.stringify(response, null, 2);
                     $('#batchQuestionsList').html(`
@@ -849,8 +819,6 @@ $(document).ready(function() {
                         count: count
                     }),
                     success: function(response) {
-                        console.log('Status check response:', response);
-                        
                         if (response.success && !response.loading && response.questions && response.questions.length > 0) {
                             // Store generated questions globally
                             generatedQuestions = response.questions;
