@@ -13,7 +13,7 @@ namespace HR.Web.Migrations
 
         protected override void Seed(HR.Web.Data.HrContext context)
         {
-            // Seed method left intentionally empty — Global.asax performs demo seeding after migrations.
+            // Seed method left intentionally empty; schema/data changes use SQL scripts (see Docs/DEV_TOOLS.md).
         }
     }
 }

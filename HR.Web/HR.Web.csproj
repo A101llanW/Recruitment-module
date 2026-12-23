@@ -247,7 +247,6 @@
     <Compile Include="Services\RoleModuleCatalog.cs" />
     <Compile Include="Services\RolePermissionService.cs" />
     <Compile Include="Services\NavMenuBuilder.cs" />
-    <Compile Include="Services\AdminFeatureFlags.cs" />
     <Compile Include="Services\QuestionnaireTemplateService.cs" />
     <Compile Include="Services\EmailService.cs" />
     <Compile Include="Services\EmailSendResult.cs" />
@@ -426,7 +425,6 @@
     <Content Include="Views\Reports\Run.cshtml" />
     <Content Include="Views\Reports\_CustomReportTable.cshtml" />
     <Content Include="Views\Reports\_SavedCustomReports.cshtml" />
-    <Content Include="Views\Reports\Create.cshtml" />
     <Content Include="Views\Shared\FreshPortalRestriction.cshtml" />
     <Content Include="Views\Shared\GuestAccess.cshtml" />
     <Content Include="Views\Shared\_CaptchaPartial.cshtml" />

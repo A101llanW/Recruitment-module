@@ -81,26 +81,6 @@ namespace HR.Web.Controllers
         }
 
         /// <summary>
-        /// Question performance analysis
-        /// </summary>
-        public async Task<ActionResult> QuestionAnalysis(int questionId)
-        {
-            var question = _uow.Questions.Get(questionId);
-            if (question == null) return HttpNotFound();
-
-            var analysis = await _scoringService.AnalyzeQuestionPerformance(questionId);
-
-            var viewModel = new QuestionAnalysisViewModel
-            {
-                Question = question,
-                PerformanceAnalysis = analysis
-            };
-
-            return View(viewModel);
-        }
-
-
-        /// <summary>
         /// Get scoring statistics for dashboard
         /// </summary>
         public ActionResult ScoringStatistics()
@@ -338,12 +318,6 @@ namespace HR.Web.Controllers
         public decimal MaxScore { get; set; }
         public decimal Percentage { get; set; }
         public int Rank { get; set; }
-    }
-
-    public class QuestionAnalysisViewModel
-    {
-        public Question Question { get; set; }
-        public QuestionPerformanceAnalysis PerformanceAnalysis { get; set; }
     }
 
     public class PositionScoringStatistics
