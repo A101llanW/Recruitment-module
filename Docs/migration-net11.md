@@ -47,8 +47,10 @@ Feature behavior (tenant routing, security flows, pagination ~10 rows + “view 
 | `HR.Web/Web.config` | **Not in git** (see `.gitignore`). Holds connection strings, keys, and machine-local settings on Framework today. |
 | `HR.Web/Web.Debug.config` | MSBuild transform for Debug builds (see mapping below). |
 | `HR.Web/Web.Release.config` | MSBuild transform for Release / `Sync-Publish.ps1` output. |
-| `HR.Web/Web.config.example` | *(Migration PR)* Sanitized template; no production secrets. |
-| `appsettings.json` / `appsettings.Development.json` / `appsettings.Production.json` | *(Migration PRs)* Replace transform-driven settings after ASP.NET Core hosting lands. |
+| `HR.Web/Web.config.example` | Sanitized Framework template; copy to gitignored `Web.config`. |
+| `HR.Web/secrets.config.example` | Sanitized SMTP/API keys; copy to gitignored `secrets.config`. |
+| `appsettings.json` / `appsettings.Production.json` | *(Later migration PRs)* Shared and production settings after ASP.NET Core hosting lands. |
+| `HR.Web/appsettings.Development.json` | Development skeleton (placeholder values; not used by Framework 4.0). |
 
 **Do not commit** real `Web.config`, `SystemEncryptionKey` values, SMTP passwords, or connection strings with secrets.
 
@@ -140,4 +142,4 @@ That flag affects **`HttpWebRequest` / `ServicePoint`** on Framework. It does **
 
 ---
 
-*Playbook version: initial spike (PR 1 → `net11`). Update this file as each migration PR lands.*
+*Playbook version: PR 2 config templates (`Web.config.example`, `appsettings.Development.json`). Update as each migration PR lands.*

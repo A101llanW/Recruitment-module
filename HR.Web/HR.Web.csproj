@@ -355,6 +355,9 @@
   <ItemGroup>
     <Content Include="Global.asax" />
     <Content Include="Web.config" />
+    <None Include="Web.config.example" />
+    <None Include="secrets.config.example" />
+    <None Include="appsettings.Development.json" />
     <Content Include="secrets.config" Condition="Exists('secrets.config')">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
