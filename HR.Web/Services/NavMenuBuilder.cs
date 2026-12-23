@@ -563,7 +563,7 @@ namespace HR.Web.Services
 
             if (context.IsAdminUser || context.IsImpersonating || context.IsSuperAdminUser)
             {
-                if (AdminFeatureFlags.EmailTemplatesAdminUiEnabled && context.CanManageRoleTemplates)
+                if (context.CanManageRoleTemplates)
                 {
                     adminItems.Add(CreateItem(context.Url, context.TenantToken, "Email Templates", "Admin", "EmailTemplates", "fas fa-envelope-open-text",
                         IsAdminActionActive(context.CurrentController, context.CurrentAction, "EmailTemplates")));

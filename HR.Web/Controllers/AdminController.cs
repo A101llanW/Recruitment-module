@@ -74,20 +74,6 @@ namespace HR.Web.Controllers
         }
 
         /// <summary>
-        /// Helper method to calculate total score for a candidate
-        /// 
-        /// Scoring Logic:
-        /// - Questionnaire responses weighted by importance
-        /// - Any additional scoring factors (e.g., resume score, experience match)
-        /// - Returns normalized score (typically 0-100)
-        /// </summary>
-        private decimal CalculateTotalScore(dynamic application)
-        {
-            // Placeholder method - scoring logic to be implemented
-            return 0;
-        }
-
-        /// <summary>
         /// Display detailed information about a candidate's application
         /// Used when admin clicks "View Details" from rankings view
         /// </summary>
