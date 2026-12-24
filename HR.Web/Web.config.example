@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Sanitized template for Framework 4.0 / MVC 4 local and IIS hosting.
+
+  HR.Web/Web.config is gitignored — copy this file and fill in environment-specific values:
+
+    copy HR.Web\Web.config.example HR.Web\Web.config
+    copy HR.Web\secrets.config.example HR.Web\secrets.config
+
+  Do not commit Web.config, secrets.config, or production keys. See Docs/migration-net11.md
+  for the mapping from Web.Debug.config / Web.Release.config to appsettings (ASP.NET Core cutover).
+-->
+<configuration>
+  <configSections>
+    <section name="entityFramework" type="System.Data.Entity.Internal.ConfigFile.EntityFrameworkSection, EntityFramework, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" requirePermission="false" />
+  </configSections>
+  <connectionStrings>
+    <!-- Replace YOUR_SERVER / catalog / auth for your SQL instance (see Docs/IIS_DEPLOYMENT_GUIDE.md). -->
+    <add name="HrContext" connectionString="Data Source=.\SQLEXPRESS;Initial Catalog=HR_Local;Integrated Security=True;MultipleActiveResultSets=True;Connect Timeout=30;" providerName="System.Data.SqlClient" />
+  </connectionStrings>
+  <appSettings file="secrets.config">
+    <add key="AppEnvironment" value="Remote/Dev" />
+    <add key="ProductName" value="NanoHireHub" />
+    <add key="PublisherName" value="Nanosoft Technologies" />
+    <add key="ExternalBaseUrl" value="http://localhost:5002" />
+    <add key="LastRestart" value="local-dev" />
+  </appSettings>
+  <system.web>
+    <compilation debug="true" targetFramework="4.0" />
+    <httpRuntime targetFramework="4.0" maxRequestLength="10240" requestValidationMode="2.0" />
+    <authentication mode="Forms">
+      <forms loginUrl="~/Account/Login" timeout="60" slidingExpiration="true" protection="All" />
+    </authentication>
+    <sessionState mode="InProc" timeout="60" />
+    <customErrors mode="Off" />
+    <pages controlRenderingCompatibilityVersion="4.0" />
+  </system.web>
+  <system.webServer>
+    <validation validateIntegratedModeConfiguration="false" />
+    <modules runAllManagedModulesForAllRequests="true" />
+    <httpErrors existingResponse="PassThrough" errorMode="Detailed" />
+    <handlers>
+      <remove name="ExtensionlessUrlHandler-Integrated-4.0" />
+      <remove name="OPTIONSVerbHandler" />
+      <remove name="TRACEVerbHandler" />
+      <add name="ExtensionlessUrlHandler-Integrated-4.0" path="*." verb="*" type="System.Web.Handlers.TransferRequestHandler" preCondition="integratedMode,runtimeVersionv4.0" />
+    </handlers>
+  </system.webServer>
+  <runtime>
+    <assemblyBinding xmlns="urn:schemas-microsoft-com:asm.v1">
+      <dependentAssembly>
+        <assemblyIdentity name="System.Web.Mvc" publicKeyToken="31bf3856ad364e35" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-4.0.0.0" newVersion="4.0.0.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Web.WebPages" publicKeyToken="31bf3856ad364e35" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-2.0.0.0" newVersion="2.0.0.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="EntityFramework" publicKeyToken="b77a5c561934e089" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-5.0.0.0" newVersion="5.0.0.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="Newtonsoft.Json" publicKeyToken="30ad4fe6b2a6aeed" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-13.0.0.0" newVersion="13.0.0.0" />
+      </dependentAssembly>
+    </assemblyBinding>
+  </runtime>
+  <entityFramework>
+    <defaultConnectionFactory type="System.Data.Entity.Infrastructure.SqlConnectionFactory, EntityFramework" />
+  </entityFramework>
+</configuration>

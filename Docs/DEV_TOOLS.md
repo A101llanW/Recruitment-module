@@ -2,6 +2,19 @@
 
 These scripts live under `tools/dev/` and are **not** part of the IIS / publish output.
 
+## Local configuration (not in Git)
+
+`HR.Web\Web.config` and `HR.Web\secrets.config` are **gitignored**. After clone, copy the examples:
+
+```powershell
+copy HR.Web\Web.config.example HR.Web\Web.config
+copy HR.Web\secrets.config.example HR.Web\secrets.config
+```
+
+Edit `Web.config` for your SQL connection string and `secrets.config` for SMTP, LinkedIn, and `SystemEncryptionKey`. Never commit real credentials.
+
+`HR.Web\appsettings.Development.json` is a **sanitized skeleton** for the upcoming .NET 11 cutover; the Framework 4.0 app does not read it yet. See `Docs/migration-net11.md`.
+
 ## Verify SuperAdmin login
 
 Confirms a global user's password hash matches input (same logic as the web app). Does not call `/Account/Login` (CAPTCHA/MFA still apply in the browser).
